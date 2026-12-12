@@ -1,11 +1,17 @@
 # PG Fit
 
-A small, editable fitness PWA for PG life. Includes workout plans and logs, food notes, progress measurements and photos, daily checklists, hair care, and JSON backup/restore.
+Personal training, nutrition, progress and scalp-care journal. No account or build step required.
 
-## Run
+## Open the app
 
-Serve this folder over HTTPS (for example, GitHub Pages) or locally with `python -m http.server 8000`, then open the site. Installation and offline caching depend on browser support. iOS and Android installation behavior differs; the SVG icon may not satisfy every browser's install criteria.
+Download PG-Fit.html and open the saved file in a browser. It includes the entire interface, artwork and logic. Keep the same file location and browser, since file storage can vary by browser.
 
-All data is stored in the browser on the current device, without automatic syncing. Export a backup before clearing browser storage or moving devices. Backups contain personal information and photos. Browser storage limits apply. Restore replaces the current data.
+For the hosted PWA, serve this directory on HTTPS or run `python -m http.server 8765 --bind 127.0.0.1` here and open http://127.0.0.1:8765/ on the same computer. The app caches its core files after the first successful load. Installation depends on browser support.
 
-The routine and targets are editable starting points, not personalized medical advice. This is a reconstruction, not the original source.
+## Your data
+
+Use Settings → Download backup before changing browsers, moving files or clearing storage. Restore the JSON on the new device. Backups include photos and notes. Do not commit them. The app uses the previous pgfit-v2 local storage key. Daily values are totals, and weekly sessions run Monday to Sunday.
+
+## Editing
+
+Edit index.html and app.js. Increment the cache version in sw.js when changing assets. Regenerate the standalone file with `node build.cjs`.
